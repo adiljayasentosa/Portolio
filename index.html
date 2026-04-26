@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio Fradil - Pelajar yang belajar Web Development">
+    <title>Website portolio</title>
+    <link rel="stylesheet" href="beranda.css">
+</head>
+<body>
+
+<script src="script.js">
+  // Smooth scroll
+document.querySelectorAll("nav a").forEach(link => {
+  link.addEventListener("click", function(e) {
+    if (this.getAttribute("href").startsWith("#")) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute("href"));
+      target.scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+  });
+});
+
+// Animasi muncul saat scroll
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+  sections.forEach(sec => {
+    const top = sec.getBoundingClientRect().top;
+
+    if (top < window.innerHeight - 100) {
+      sec.style.opacity = "1";
+      sec.style.transform = "translateY(0)";
+    }
+  });
+});
+
+// default awal
+sections.forEach(sec => {
+  sec.style.opacity = "0";
+  sec.style.transform = "translateY(50px)";
+  sec.style.transition = "0.5s";
+});
+</script>
+
+    <header>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skill">Skill</a>
+        <a href="#project">Project</a>
+        <a href="#contak">Contact</a>
+    </nav>
+     </header>
+     <main>
+    <section id="hero">
+     <h2>Halo, Saya</h2>
+     <h1>Fradil</h1>
+     <p>Pelajar Yang Belajar Web Development</p>
+     <p>Saya sedang belajar membuat website sederhana dengan HTML, CSS, dan JavaScript.
+        Saya suka belajar hal baru dan membangun sesuatu yang bermanfaat.</p>
+        <img src="mengsad.png">
+    </section>
+
+    <section id="about">
+     <h2>Tentang Saya</h2>
+     <p>Saya seorang pelajar yang tertarik dengan dunia teknologi, terutama dalam bidang web development. Saat ini saya sedang belajar HTML, CSS, dan JavaScript secara mandiri.
+
+        Saya suka mencoba hal baru, memecahkan masalah, dan membuat project kecil untuk mengasah kemampuan saya.
+
+        Tujuan saya adalah menjadi seorang Web Developer yang bisa membuat website yang bermanfaat bagi banyak orang.</p>
+        <img src="mengsad.png">
+    </section>
+
+    <section id="skills">
+      <ul>
+      <li>HTML - Beginner</li>
+      <li>CSS - Beginner</li>
+      <li>JavaScript - Beginner</li>
+     </ul>
+    </section>
+
+    <section id="projects">
+     <h2>Project Membuat Website Ipas</h2>
+     <p>Website ini adalah tugas praktek Ipas yang dimana <br>pada tema website ini kami membuat penjelasan bagaimana sabun cuci cair bisa di buat <br>dengan alat dan bahan sederhana</p>
+    </section>
+
+    <section id="contact">
+      <h2>Hubungi Saya</h2>
+      <p>Jika ingin Melakukan Kolaborasi Bersama atau hanya ingin kenalan dengan saya,Hubungi saya!</p>
+
+      <a href="mailto:fradilmaulana28@gmail.com">fradilmaulana28@gmail.com</a>
+      <a href="https://www.tiktok.com/@neox_fr3z">@neox_fr3z</a>
+      <a href="https://github.com/adiljayasentosa">adiljayasentosa</a>
+    </section>
+  </main>
+
+  <footer>
+  <p>© 2026 Fradil. Built with HTML & CSS</p>
+  </footer>
+
+</body>
+</html>
